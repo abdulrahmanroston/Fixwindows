@@ -1,0 +1,11 @@
+del /s /f /q %temp%\*
+del /s /f /q C:\Windows\Temp\*
+ipconfig /flushdns
+sfc /scannow
+DISM /Online /Cleanup-Image /RestoreHealth
+echo FreeMem=Space(64000000) > %temp%\freemem.vbs
+cscript %temp%\freemem.vbs
+del %temp%\freemem.vbs
+taskkill /f /im explorer.exe
+start explorer.exe
+del /s /f /q C:\Windows\Prefetch\*
